@@ -7,125 +7,113 @@
 <title>StoryToVideo AI</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#10111b;
+color:white;
+min-height:100vh;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #10111b;
-    color: white;
-    min-height: 100vh;
+header{
+padding:22px 7%;
+border-bottom:1px solid #292a3a;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-header {
-    padding: 22px 7%;
-    border-bottom: 1px solid #292a3a;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+
+.badge{
+background:#29213e;
+color:#c4b5fd;
+padding:8px 15px;
+border-radius:20px;
+font-size:12px;
 }
 
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #a78bfa;
+.container{max-width:950px;margin:45px auto;padding:20px}
+
+h1{text-align:center;font-size:36px;margin-bottom:12px}
+
+.subtitle{
+text-align:center;
+color:#aaaabd;
+margin-bottom:35px;
+line-height:1.7;
 }
 
-.badge {
-    background: #29213e;
-    color: #c4b5fd;
-    padding: 8px 15px;
-    border-radius: 20px;
-    font-size: 12px;
+.card{
+background:#1a1b29;
+border:1px solid #303145;
+border-radius:16px;
+padding:28px;
+margin-bottom:24px;
 }
 
-.container {
-    max-width: 950px;
-    margin: 55px auto;
-    padding: 20px;
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
 }
 
-h1 {
-    font-size: 38px;
-    text-align: center;
-    margin-bottom: 15px;
+label{display:block;margin:20px 0 10px;font-weight:bold}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:9px;
+border:1px solid #38394d;
+background:#11121e;
+color:white;
+font-size:15px;
 }
 
-.subtitle {
-    text-align: center;
-    color: #a1a1b5;
-    margin-bottom: 40px;
-    line-height: 1.6;
+textarea{min-height:110px;resize:vertical}
+
+button{
+width:100%;
+padding:16px;
+margin-top:25px;
+background:linear-gradient(90deg,#7c3aed,#a855f7);
+border:none;
+color:white;
+font-size:16px;
+font-weight:bold;
+border-radius:9px;
+cursor:pointer;
 }
 
-.card {
-    background: #1a1b29;
-    border: 1px solid #303145;
-    border-radius: 16px;
-    padding: 28px;
-    margin-bottom: 25px;
+button:hover{opacity:.85}
+
+.preview{
+min-height:150px;
+background:#11121e;
+border:1px dashed #55556c;
+border-radius:12px;
+padding:22px;
+color:#aaaabd;
+line-height:1.8;
 }
 
-label {
-    display: block;
-    margin: 20px 0 10px;
-    font-weight: bold;
+.scene{
+background:#222338;
+padding:15px;
+border-radius:10px;
+margin:12px 0;
 }
 
-textarea, input, select {
-    width: 100%;
-    padding: 15px;
-    border-radius: 9px;
-    border: 1px solid #38394d;
-    background: #11121e;
-    color: white;
-    font-size: 15px;
-}
+.scene h3{color:#c4b5fd;margin-bottom:8px}
 
-textarea {
-    min-height: 140px;
-    resize: vertical;
-}
+footer{text-align:center;padding:30px;color:#77778c}
 
-button {
-    width: 100%;
-    padding: 16px;
-    margin-top: 25px;
-    background: linear-gradient(90deg, #7c3aed, #a855f7);
-    border: none;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 9px;
-    cursor: pointer;
-}
-
-button:hover {
-    opacity: 0.85;
-}
-
-.preview {
-    min-height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #9999ae;
-    background: #11121e;
-    border: 1px dashed #55556c;
-    border-radius: 12px;
-    padding: 25px;
-    line-height: 1.8;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #77778c;
-    font-size: 13px;
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+h1{font-size:28px}
+header{padding:18px 5%}
+.badge{font-size:10px}
 }
 </style>
 </head>
@@ -133,126 +121,198 @@ footer {
 <body>
 
 <header>
-    <div class="logo">🎬 StoryToVideo AI</div>
-    <div class="badge">MY FIRST AI PROJECT</div>
+<div class="logo">🎬 StoryToVideo AI</div>
+<div class="badge">VERSION 2.0</div>
 </header>
 
 <div class="container">
 
-    <h1>Create Your Own Story Video</h1>
+<h1>Create Your Animated Story</h1>
 
-    <p class="subtitle">
-        Turn your imagination into animated stories.<br>
-        Your AI video creation journey starts here.
-    </p>
+<p class="subtitle">
+Turn your imagination into stories.<br>
+Sinhala & English Story Creation Platform.
+</p>
 
-    <div class="card">
+<div class="card">
 
-        <h2>✨ Create Your Story</h2>
+<h2>✨ Story Settings</h2>
 
-        <label for="story">Enter Your Story</label>
+<label>Story Topic</label>
+<input id="topic" placeholder="Example: A boy discovers a magical forest">
 
-        <textarea id="story"
-        placeholder="Example: A little boy discovers a magical forest..."></textarea>
+<div class="grid">
 
-        <label for="style">Choose Animation Style</label>
+<div>
+<label>Story Language</label>
+<select id="language">
+<option value="English">English</option>
+<option value="Sinhala">Sinhala</option>
+</select>
+</div>
 
-        <select id="style">
-            <option>3D Animation</option>
-            <option>Cartoon</option>
-            <option>Anime</option>
-            <option>Watercolor</option>
-            <option>Fantasy</option>
-        </select>
+<div>
+<label>Story Category</label>
+<select id="category">
+<option>Adventure</option>
+<option>Fantasy</option>
+<option>Comedy</option>
+<option>Educational</option>
+<option>Friendship</option>
+<option>Mystery</option>
+</select>
+</div>
 
-        <label for="character">Character Description</label>
+<div>
+<label>Animation Style</label>
+<select id="style">
+<option>3D Cartoon</option>
+<option>Anime</option>
+<option>Watercolor</option>
+<option>Fantasy</option>
+<option>2D Cartoon</option>
+</select>
+</div>
 
-        <input id="character"
-        type="text"
-        placeholder="Example: A young boy wearing a blue shirt">
+<div>
+<label>Video Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>2 Minutes</option>
+<option>5 Minutes</option>
+</select>
+</div>
 
-        <label for="duration">Video Duration</label>
+</div>
 
-        <select id="duration">
-            <option>30 Seconds</option>
-            <option>1 Minute</option>
-            <option>2 Minutes</option>
-            <option>5 Minutes</option>
-        </select>
+<label>Main Character Description</label>
+<textarea id="character" placeholder="Describe your main character..."></textarea>
 
-        <button onclick="generateStory()">
-            🚀 Generate Story Preview
-        </button>
+<button onclick="generateStory()">🚀 Generate Story</button>
 
-    </div>
+</div>
 
-    <div class="card">
+<div class="card">
+<h2>📖 Generated Story</h2>
+<br>
+<div class="preview" id="storyOutput">
+Your generated story will appear here.
+</div>
+</div>
 
-        <h2>🎞️ Story Preview</h2>
-
-        <br>
-
-        <div class="preview" id="preview">
-            Your story preview will appear here.
-        </div>
-
-    </div>
+<div class="card">
+<h2>🎞️ Scene Breakdown</h2>
+<br>
+<div class="preview" id="sceneOutput">
+Your story scenes will appear here.
+</div>
+</div>
 
 </div>
 
 <footer>
-    StoryToVideo AI | Created as a Learning Project
+StoryToVideo AI | Version 2.0 | Learning Project
 </footer>
 
 <script>
-function generateStory() {
 
-    const story = document.getElementById("story").value;
-    const style = document.getElementById("style").value;
-    const character = document.getElementById("character").value;
-    const duration = document.getElementById("duration").value;
+function generateStory(){
 
-    if (story.trim() === "") {
-        alert("Please enter your story first!");
-        return;
-    }
+const topic=document.getElementById("topic").value.trim();
+const language=document.getElementById("language").value;
+const category=document.getElementById("category").value;
+const style=document.getElementById("style").value;
+const duration=document.getElementById("duration").value;
+const character=document.getElementById("character").value.trim();
 
-    const preview = document.getElementById("preview");
-
-    preview.innerHTML = `
-        <div>
-            <h2 style="color:#c4b5fd;">✨ Your Story Details</h2>
-            <br>
-            <p><b>Story:</b> ${escapeHTML(story)}</p>
-            <br>
-            <p><b>Animation:</b> ${escapeHTML(style)}</p>
-            <br>
-            <p><b>Character:</b> ${escapeHTML(character || "Not specified")}</p>
-            <br>
-            <p><b>Duration:</b> ${escapeHTML(duration)}</p>
-            <br>
-            <p style="color:#a78bfa;">
-                Your story details are ready!
-            </p>
-            <p style="font-size:12px;margin-top:10px;">
-                This is a preview only. AI video generation
-                will be added in a future version.
-            </p>
-        </div>
-    `;
+if(!topic){
+alert("Please enter a story topic!");
+return;
 }
 
-function escapeHTML(text) {
-    return text.replace(/[&<>"']/g, function(char) {
-        return {
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-        }[char];
-    });
+const safeTopic=escapeHTML(topic);
+const safeCharacter=escapeHTML(character || "A mysterious main character");
+
+let story;
+let scenes;
+
+if(language==="English"){
+
+story=`Once upon a time, there was a story about ${safeTopic}.
+
+The journey began with a surprising discovery. Through courage, friendship and determination, the main character faced unexpected challenges.
+
+Finally, an unforgettable adventure taught an important lesson about life.
+
+The End.`;
+
+scenes=[
+["The Beginning","Introduce the main character and the world."],
+["The Discovery","An unexpected event changes everything."],
+["The Adventure","The character begins an exciting journey."],
+["The Challenge","A difficult situation tests their courage."],
+["The Ending","The adventure concludes with a meaningful lesson."]
+];
+
+}else{
+
+story=`එක්තරා කාලයක ${safeTopic} පිළිබඳ අපූරු කතාවක් ආරම්භ විය.
+
+අපේ ප්‍රධාන චරිතයට අනපේක්ෂිත සිදුවීමකට මුහුණ දීමට සිදු විය. ධෛර්යය, මිත්‍රත්වය සහ උත්සාහය සමඟ ඔහු හෝ ඇය අභියෝග ජයගැනීමට උත්සාහ කළේය.
+
+අවසානයේ ජීවිතයට වටිනා පාඩමක් කියාදුන් අපූරු ගමනක් නිමාවට පත් විය.
+
+නිමි.`;
+
+scenes=[
+["ආරම්භය","ප්‍රධාන චරිතය සහ පරිසරය හඳුන්වාදීම."],
+["අලුත් සොයාගැනීම","අනපේක්ෂිත සිදුවීමක් ඇතිවීම."],
+["ත්‍රාසජනක ගමන","ප්‍රධාන චරිතය ගමන ආරම්භ කිරීම."],
+["අභියෝගය","ධෛර්යය පරීක්ෂා කරන අවස්ථාවක්."],
+["අවසානය","වටිනා පාඩමක් සමඟ කතාව අවසන් වීම."]
+];
+
 }
+
+document.getElementById("storyOutput").innerHTML=`
+<h3 style="color:#c4b5fd">✨ Your Story</h3>
+<p>${story.replace(/\n/g,"<br>")}</p>
+<br>
+<p><b>Category:</b> ${escapeHTML(category)}</p>
+<p><b>Language:</b> ${language}</p>
+<p><b>Style:</b> ${escapeHTML(style)}</p>
+<p><b>Duration:</b> ${escapeHTML(duration)}</p>
+<p><b>Character:</b> ${safeCharacter}</p>
+<p style="color:#fbbf24;margin-top:15px">
+Prototype story: AI connection will be added in a future version.
+</p>
+`;
+
+document.getElementById("sceneOutput").innerHTML=
+scenes.map((scene,index)=>`
+<div class="scene">
+<h3>Scene ${index+1}: ${scene[0]}</h3>
+<p>${scene[1]}</p>
+<p><b>Character:</b> ${safeCharacter}</p>
+<p><b>Visual Style:</b> ${escapeHTML(style)}</p>
+</div>
+`).join("");
+
+}
+
+function escapeHTML(text){
+return text.replace(/[&<>"']/g,function(char){
+return {
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[char];
+});
+}
+
 </script>
 
 </body>
