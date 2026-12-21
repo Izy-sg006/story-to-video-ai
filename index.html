@@ -1,0 +1,260 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryToVideo AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10111b;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid #292a3a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+.badge {
+    background: #29213e;
+    color: #c4b5fd;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a1a1b5;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.card {
+    background: #1a1b29;
+    border: 1px solid #303145;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+    font-weight: bold;
+}
+
+textarea, input, select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 9px;
+    border: 1px solid #38394d;
+    background: #11121e;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    background: linear-gradient(90deg, #7c3aed, #a855f7);
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.preview {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #9999ae;
+    background: #11121e;
+    border: 1px dashed #55556c;
+    border-radius: 12px;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #77778c;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎬 StoryToVideo AI</div>
+    <div class="badge">MY FIRST AI PROJECT</div>
+</header>
+
+<div class="container">
+
+    <h1>Create Your Own Story Video</h1>
+
+    <p class="subtitle">
+        Turn your imagination into animated stories.<br>
+        Your AI video creation journey starts here.
+    </p>
+
+    <div class="card">
+
+        <h2>✨ Create Your Story</h2>
+
+        <label for="story">Enter Your Story</label>
+
+        <textarea id="story"
+        placeholder="Example: A little boy discovers a magical forest..."></textarea>
+
+        <label for="style">Choose Animation Style</label>
+
+        <select id="style">
+            <option>3D Animation</option>
+            <option>Cartoon</option>
+            <option>Anime</option>
+            <option>Watercolor</option>
+            <option>Fantasy</option>
+        </select>
+
+        <label for="character">Character Description</label>
+
+        <input id="character"
+        type="text"
+        placeholder="Example: A young boy wearing a blue shirt">
+
+        <label for="duration">Video Duration</label>
+
+        <select id="duration">
+            <option>30 Seconds</option>
+            <option>1 Minute</option>
+            <option>2 Minutes</option>
+            <option>5 Minutes</option>
+        </select>
+
+        <button onclick="generateStory()">
+            🚀 Generate Story Preview
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🎞️ Story Preview</h2>
+
+        <br>
+
+        <div class="preview" id="preview">
+            Your story preview will appear here.
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    StoryToVideo AI | Created as a Learning Project
+</footer>
+
+<script>
+function generateStory() {
+
+    const story = document.getElementById("story").value;
+    const style = document.getElementById("style").value;
+    const character = document.getElementById("character").value;
+    const duration = document.getElementById("duration").value;
+
+    if (story.trim() === "") {
+        alert("Please enter your story first!");
+        return;
+    }
+
+    const preview = document.getElementById("preview");
+
+    preview.innerHTML = `
+        <div>
+            <h2 style="color:#c4b5fd;">✨ Your Story Details</h2>
+            <br>
+            <p><b>Story:</b> ${escapeHTML(story)}</p>
+            <br>
+            <p><b>Animation:</b> ${escapeHTML(style)}</p>
+            <br>
+            <p><b>Character:</b> ${escapeHTML(character || "Not specified")}</p>
+            <br>
+            <p><b>Duration:</b> ${escapeHTML(duration)}</p>
+            <br>
+            <p style="color:#a78bfa;">
+                Your story details are ready!
+            </p>
+            <p style="font-size:12px;margin-top:10px;">
+                This is a preview only. AI video generation
+                will be added in a future version.
+            </p>
+        </div>
+    `;
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(char) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+    });
+}
+</script>
+
+</body>
+</html>
+```
