@@ -1,169 +1,78 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StoryToVideo AI</title>
-
+<title>Story to Video AI</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
+*{box-sizing:border-box}
 body{
-font-family:Arial,sans-serif;
-background:#10111b;
-color:white;
-min-height:100vh;
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:#101322;color:#f5f5f5;
 }
-
-header{
-padding:22px 7%;
-border-bottom:1px solid #292a3a;
-display:flex;
-justify-content:space-between;
-align-items:center;
+.container{max-width:850px;margin:auto}
+h1{text-align:center;color:#9b8cff}
+.subtitle{text-align:center;color:#aaa}
+.panel{
+ background:#1c2135;padding:22px;
+ border-radius:15px;margin:20px 0;
 }
-
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-
-.badge{
-background:#29213e;
-color:#c4b5fd;
-padding:8px 15px;
-border-radius:20px;
-font-size:12px;
-}
-
-.container{max-width:950px;margin:45px auto;padding:20px}
-
-h1{text-align:center;font-size:36px;margin-bottom:12px}
-
-.subtitle{
-text-align:center;
-color:#aaaabd;
-margin-bottom:35px;
-line-height:1.7;
-}
-
-.card{
-background:#1a1b29;
-border:1px solid #303145;
-border-radius:16px;
-padding:28px;
-margin-bottom:24px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
-}
-
-label{display:block;margin:20px 0 10px;font-weight:bold}
-
+label{display:block;margin:15px 0 7px;font-weight:bold}
 input,select,textarea{
-width:100%;
-padding:14px;
-border-radius:9px;
-border:1px solid #38394d;
-background:#11121e;
-color:white;
-font-size:15px;
+ width:100%;padding:12px;border:1px solid #444;
+ border-radius:8px;background:#101629;color:white;
+ font-size:15px;
 }
-
-textarea{min-height:110px;resize:vertical}
-
+textarea{min-height:85px;resize:vertical}
 button{
-width:100%;
-padding:16px;
-margin-top:25px;
-background:linear-gradient(90deg,#7c3aed,#a855f7);
-border:none;
-color:white;
-font-size:16px;
-font-weight:bold;
-border-radius:9px;
-cursor:pointer;
+ width:100%;padding:14px;margin-top:20px;
+ background:#7865ed;color:white;border:0;
+ border-radius:9px;font-size:16px;font-weight:bold;
+ cursor:pointer;
 }
-
-button:hover{opacity:.85}
-
-.preview{
-min-height:150px;
-background:#11121e;
-border:1px dashed #55556c;
-border-radius:12px;
-padding:22px;
-color:#aaaabd;
-line-height:1.8;
+button:hover{background:#604bd0}
+.output{
+ white-space:pre-wrap;line-height:1.7;
+ background:#11182a;padding:18px;
+ border-radius:10px;margin-top:12px;
 }
-
-.scene{
-background:#222338;
-padding:15px;
-border-radius:10px;
-margin:12px 0;
-}
-
-.scene h3{color:#c4b5fd;margin-bottom:8px}
-
-footer{text-align:center;padding:30px;color:#77778c}
-
-@media(max-width:600px){
-.grid{grid-template-columns:1fr}
-h1{font-size:28px}
-header{padding:18px 5%}
-.badge{font-size:10px}
-}
+h2{color:#a99cff}
+.small{color:#aaa;font-size:13px;text-align:center}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">🎬 StoryToVideo AI</div>
-<div class="badge">VERSION 2.0</div>
-</header>
-
 <div class="container">
 
-<h1>Create Your Animated Story</h1>
+<h1>🎬 Story to Video AI</h1>
+<p class="subtitle">Turn your imagination into animated stories</p>
 
-<p class="subtitle">
-Turn your imagination into stories.<br>
-Sinhala & English Story Creation Platform.
-</p>
-
-<div class="card">
-
-<h2>✨ Story Settings</h2>
+<div class="panel">
+<h2>✨ Create Your Story</h2>
 
 <label>Story Topic</label>
-<input id="topic" placeholder="Example: A boy discovers a magical forest">
+<input id="topic" placeholder="Example: A boy who discovers a magical forest">
 
-<div class="grid">
-
-<div>
-<label>Story Language</label>
+<label>Language</label>
 <select id="language">
 <option value="English">English</option>
 <option value="Sinhala">Sinhala</option>
+<option value="Mixed">Sinhala + English (Mixed)</option>
 </select>
-</div>
 
-<div>
 <label>Story Category</label>
 <select id="category">
 <option>Adventure</option>
 <option>Fantasy</option>
 <option>Comedy</option>
-<option>Educational</option>
-<option>Friendship</option>
 <option>Mystery</option>
+<option>Friendship</option>
+<option>Educational</option>
+<option>Inspirational</option>
+<option>Fairy Tale</option>
 </select>
-</div>
 
-<div>
 <label>Animation Style</label>
 <select id="style">
 <option>3D Cartoon</option>
@@ -172,149 +81,144 @@ Sinhala & English Story Creation Platform.
 <option>Fantasy</option>
 <option>2D Cartoon</option>
 </select>
-</div>
 
-<div>
 <label>Video Duration</label>
 <select id="duration">
-<option>30 Seconds</option>
-<option>1 Minute</option>
-<option>2 Minutes</option>
-<option>5 Minutes</option>
+<option value="30">30 Seconds</option>
+<option value="60">1 Minute</option>
+<option value="120">2 Minutes</option>
+<option value="180">3 Minutes</option>
 </select>
-</div>
-
-</div>
 
 <label>Main Character Description</label>
-<textarea id="character" placeholder="Describe your main character..."></textarea>
+<textarea id="character" placeholder="Example: A brave 12-year-old boy with a blue backpack"></textarea>
 
 <button onclick="generateStory()">🚀 Generate Story</button>
-
 </div>
 
-<div class="card">
+<div class="panel">
 <h2>📖 Generated Story</h2>
-<br>
-<div class="preview" id="storyOutput">
-Your generated story will appear here.
-</div>
+<div id="story" class="output">Your story will appear here...</div>
+
+<h2>🎭 Characters</h2>
+<div id="characters" class="output">Characters will appear here...</div>
+
+<h2>🎬 Scene Breakdown</h2>
+<div id="scenes" class="output">Scenes will appear here...</div>
+
+<h2>💡 Moral / Lesson</h2>
+<div id="moral" class="output">The lesson will appear here...</div>
 </div>
 
-<div class="card">
-<h2>🎞️ Scene Breakdown</h2>
-<br>
-<div class="preview" id="sceneOutput">
-Your story scenes will appear here.
+<p class="small">Version 3.0 | Story Generator Prototype</p>
 </div>
-</div>
-
-</div>
-
-<footer>
-StoryToVideo AI | Version 2.0 | Learning Project
-</footer>
 
 <script>
+function clean(value){
+ return value.trim();
+}
 
 function generateStory(){
+ const topic=clean(document.getElementById("topic").value);
+ const character=clean(document.getElementById("character").value);
+ const language=document.getElementById("language").value;
+ const category=document.getElementById("category").value;
+ const style=document.getElementById("style").value;
+ const duration=Number(document.getElementById("duration").value);
 
-const topic=document.getElementById("topic").value.trim();
-const language=document.getElementById("language").value;
-const category=document.getElementById("category").value;
-const style=document.getElementById("style").value;
-const duration=document.getElementById("duration").value;
-const character=document.getElementById("character").value.trim();
+ if(!topic){
+  alert("Please enter a story topic!");
+  return;
+ }
 
-if(!topic){
-alert("Please enter a story topic!");
-return;
+ let story,characters,scenes,moral;
+
+ const hero=character || "a curious young explorer";
+ const sceneCount=duration<=30?3:duration<=60?4:duration<=120?5:6;
+
+ if(language==="Sinhala"){
+ story=`මාතෘකාව: ${topic}
+
+එක් සුන්දර දවසක ${hero} අලුත් අත්දැකීමක් සොයා ගමනක් ආරම්භ කළේය.
+
+${topic} ඔහුගේ ජීවිතයේ අමතක නොවන අත්දැකීමක් බවට පත්විය.
+
+ගමන අතරතුර ඔහුට විවිධ අභියෝග හමුවිය. නමුත් ධෛර්යය, බුද්ධිය සහ මිතුරන්ගේ සහයෝගය නිසා ඔහුට ඒවා ජය ගැනීමට හැකි විය.
+
+අවසානයේ ඔහු තම අරමුණ ඉටු කරගත් අතර, ජීවිතයට වටිනා පාඩමක්ද ඉගෙන ගත්තේය.
+
+මෙම කතාවෙන් අපට පෙන්වා දෙන්නේ උත්සාහය සහ විශ්වාසය ඇති විට අභියෝග ජයගත හැකි බවයි.`;
+ characters=`ප්‍රධාන චරිතය: ${hero}
+
+කතාවේ තේමාව: ${category}
+
+ප්‍රධාන අරමුණ: අලුත් අත්දැකීමක් සොයා යාම.`;
+ scenes=``;
+ moral="උත්සාහය, ධෛර්යය සහ සහයෝගය ජයග්‍රහණයට මඟ පෙන්වයි.";
+
+ }else if(language==="Mixed"){
+ story=`Story Title: ${topic}
+
+එක් දවසක ${hero} අලුත් adventure එකක් ආරම්භ කළා.
+
+ඔහුගේ අරමුණ වුණේ ${topic} ගැන තවත් දැනගන්න එකයි. But he didn't know that this journey would change his life.
+
+ගමන අතරතුර unexpected challenges කිහිපයකට මුහුණ දෙන්න ඔහුට සිදු වුණා. Sometimes he felt confused, but he never gave up.
+
+මිතුරන්ගේ support එකත් තමන්ගේ courage එකත් භාවිතා කරලා ඔහු අවසානයේ තමන්ගේ goal එක achieve කළා.
+
+මේ experience එකෙන් ඔහු ඉගෙන ගත්තේ success කියන්නේ තනිවම ලබාගන්න දෙයක් නොවන බවයි.`;
+ characters=`Main Character: ${hero}
+
+Category: ${category}
+
+Character Goal: ${topic} ගැන සොයා බැලීම.
+
+Personality: Curious, brave and determined.`;
+ scenes="";
+ moral="Never give up. උත්සාහය සහ teamwork එක සාර්ථකත්වයට වැදගත්.";
+
+ }else{
+ story=`Story Title: ${topic}
+
+One beautiful morning, ${hero} decided to begin an exciting journey.
+
+The journey was inspired by one big dream: ${topic}. At first, everything seemed easy and exciting.
+
+However, unexpected challenges appeared along the way. The hero had to think carefully, make important decisions and learn from mistakes.
+
+With courage, patience and help from friends, the hero slowly moved closer to the goal.
+
+Finally, the journey reached a happy ending. The hero discovered that the greatest achievement was not only reaching the destination, but also learning and growing along the way.`;
+ characters=`Main Character: ${hero}
+
+Story Category: ${category}
+
+Main Goal: Explore ${topic}.
+
+Personality: Curious, brave and determined.`;
+ moral="Believe in yourself, learn from challenges and value teamwork.";
+ }
+
+ const sceneTitles=["The Beginning","The Discovery","The Challenge","The Turning Point","The Climax","The Happy Ending"];
+
+ for(let i=0;i<sceneCount;i++){
+  const sceneText=language==="Sinhala"
+   ? `දර්ශනය ${i+1}: ${sceneTitles[i]}\nප්‍රධාන චරිතය කතාවේ මීළඟ අදියරට පිවිසෙයි.`
+   : language==="Mixed"
+   ? `Scene ${i+1}: ${sceneTitles[i]}\nප්‍රධාන චරිතය next stage එකට ගමන් කරයි.`
+   : `Scene ${i+1}: ${sceneTitles[i]}\nThe main character moves into the next stage of the adventure.`;
+
+  scenes+=sceneText+"\n\n";
+ }
+
+ scenes+=`\nAnimation Style: ${style}\nEstimated Duration: ${duration} seconds`;
+
+ document.getElementById("story").textContent=story;
+ document.getElementById("characters").textContent=characters;
+ document.getElementById("scenes").textContent=scenes;
+ document.getElementById("moral").textContent=moral;
 }
-
-const safeTopic=escapeHTML(topic);
-const safeCharacter=escapeHTML(character || "A mysterious main character");
-
-let story;
-let scenes;
-
-if(language==="English"){
-
-story=`Once upon a time, there was a story about ${safeTopic}.
-
-The journey began with a surprising discovery. Through courage, friendship and determination, the main character faced unexpected challenges.
-
-Finally, an unforgettable adventure taught an important lesson about life.
-
-The End.`;
-
-scenes=[
-["The Beginning","Introduce the main character and the world."],
-["The Discovery","An unexpected event changes everything."],
-["The Adventure","The character begins an exciting journey."],
-["The Challenge","A difficult situation tests their courage."],
-["The Ending","The adventure concludes with a meaningful lesson."]
-];
-
-}else{
-
-story=`එක්තරා කාලයක ${safeTopic} පිළිබඳ අපූරු කතාවක් ආරම්භ විය.
-
-අපේ ප්‍රධාන චරිතයට අනපේක්ෂිත සිදුවීමකට මුහුණ දීමට සිදු විය. ධෛර්යය, මිත්‍රත්වය සහ උත්සාහය සමඟ ඔහු හෝ ඇය අභියෝග ජයගැනීමට උත්සාහ කළේය.
-
-අවසානයේ ජීවිතයට වටිනා පාඩමක් කියාදුන් අපූරු ගමනක් නිමාවට පත් විය.
-
-නිමි.`;
-
-scenes=[
-["ආරම්භය","ප්‍රධාන චරිතය සහ පරිසරය හඳුන්වාදීම."],
-["අලුත් සොයාගැනීම","අනපේක්ෂිත සිදුවීමක් ඇතිවීම."],
-["ත්‍රාසජනක ගමන","ප්‍රධාන චරිතය ගමන ආරම්භ කිරීම."],
-["අභියෝගය","ධෛර්යය පරීක්ෂා කරන අවස්ථාවක්."],
-["අවසානය","වටිනා පාඩමක් සමඟ කතාව අවසන් වීම."]
-];
-
-}
-
-document.getElementById("storyOutput").innerHTML=`
-<h3 style="color:#c4b5fd">✨ Your Story</h3>
-<p>${story.replace(/\n/g,"<br>")}</p>
-<br>
-<p><b>Category:</b> ${escapeHTML(category)}</p>
-<p><b>Language:</b> ${language}</p>
-<p><b>Style:</b> ${escapeHTML(style)}</p>
-<p><b>Duration:</b> ${escapeHTML(duration)}</p>
-<p><b>Character:</b> ${safeCharacter}</p>
-<p style="color:#fbbf24;margin-top:15px">
-Prototype story: AI connection will be added in a future version.
-</p>
-`;
-
-document.getElementById("sceneOutput").innerHTML=
-scenes.map((scene,index)=>`
-<div class="scene">
-<h3>Scene ${index+1}: ${scene[0]}</h3>
-<p>${scene[1]}</p>
-<p><b>Character:</b> ${safeCharacter}</p>
-<p><b>Visual Style:</b> ${escapeHTML(style)}</p>
-</div>
-`).join("");
-
-}
-
-function escapeHTML(text){
-return text.replace(/[&<>"']/g,function(char){
-return {
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[char];
-});
-}
-
 </script>
-
 </body>
 </html>
-```
