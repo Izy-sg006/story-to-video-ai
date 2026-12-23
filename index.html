@@ -5,13 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Story AI Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Noto Sans Sinhala", Arial, sans-serif;
   background: #101426;
   color: #f5f6ff;
 }
@@ -56,6 +59,7 @@ input, select, textarea {
   background: #10182d;
   color: white;
   font-size: 15px;
+  font-family: inherit;
 }
 
 textarea {
@@ -217,6 +221,15 @@ footer {
 <script>
 const API_URL =
   "https://story-ai-backend.izy5192006.workers.dev/";
+
+const languageSelect = document.getElementById("language");
+function updateDocumentLanguage() {
+  document.documentElement.lang =
+    languageSelect.value === "Sinhala" ? "si" :
+    languageSelect.value === "English" ? "en" : "si";
+}
+languageSelect.addEventListener("change", updateDocumentLanguage);
+updateDocumentLanguage();
 
 function addText(parent, tag, text, className) {
   const element = document.createElement(tag);
