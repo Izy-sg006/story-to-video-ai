@@ -4,53 +4,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Story to Video AI</title>
+<title>Story AI Studio</title>
 
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 20px;
   font-family: Arial, sans-serif;
-  background: #101322;
-  color: #f5f5f5;
+  background: #101426;
+  color: #f5f6ff;
 }
+
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg,#5137a5,#176b9c);
+}
+
+header h1 { margin: 0 0 10px; }
+header p { margin: 0; color: #e0e5ff; }
 
 .container {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
+  padding: 20px;
 }
 
-h1 {
-  text-align: center;
-  color: #9b8cff;
+.panel, .output-card {
+  background: #1b2239;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  border: 1px solid #303b5c;
 }
 
-.subtitle {
-  text-align: center;
-  color: #aaa;
-}
-
-.panel {
-  background: #1c2135;
-  padding: 22px;
-  border-radius: 15px;
-  margin: 20px 0;
-}
+h2 { color: #9ecbff; }
+h3 { color: #c4b5fd; }
 
 label {
   display: block;
-  margin: 15px 0 7px;
+  margin: 14px 0 7px;
   font-weight: bold;
 }
 
 input, select, textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #444;
   border-radius: 8px;
-  background: #101629;
+  border: 1px solid #536080;
+  background: #10182d;
   color: white;
   font-size: 15px;
 }
@@ -62,249 +65,342 @@ textarea {
 
 button {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   margin-top: 20px;
-  background: #7865ed;
-  color: white;
   border: 0;
   border-radius: 9px;
+  background: linear-gradient(90deg,#7655ed,#268ed1);
+  color: white;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:disabled {
-  opacity: 0.6;
+  opacity: .6;
   cursor: wait;
 }
 
-.output {
-  white-space: pre-wrap;
-  line-height: 1.7;
-  background: #11182a;
-  padding: 18px;
+.result { display: none; }
+
+.card {
+  background: #121a30;
+  padding: 16px;
   border-radius: 10px;
-  margin-top: 12px;
+  margin: 12px 0;
+  border-left: 4px solid #8b78ff;
   overflow-wrap: anywhere;
 }
 
-h2 { color: #a99cff; }
+.card p {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
 
-.small {
-  color: #aaa;
-  font-size: 13px;
+.tag {
+  display: inline-block;
+  background: #34305d;
+  color: #d6ceff;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+#status {
   text-align: center;
+  margin: 15px 0;
+  color: #b7d8ff;
+}
+
+footer {
+  text-align: center;
+  color: #929bb5;
+  padding: 25px;
+  font-size: 13px;
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<h1>🎬 Story to Video AI</h1>
-<p class="subtitle">
-Turn your imagination into animated stories
-</p>
+<header>
+  <h1>✨ Story AI Studio</h1>
+  <p>Turn your imagination into amazing stories</p>
+  <p>Version 5.0</p>
+</header>
 
-<div class="panel">
-<h2>✨ Create Your Story</h2>
+<main class="container">
 
-<label>Story Topic</label>
-<input id="topic"
-placeholder="Example: A boy who discovers a magical forest">
+<section class="panel">
+  <h2>🎬 Create Your Story</h2>
 
-<label>Language</label>
-<select id="language">
-<option value="English">English</option>
-<option value="Sinhala">Sinhala</option>
-<option value="Mixed">Sinhala + English (Mixed)</option>
-</select>
+  <label for="topic">Story Topic</label>
+  <textarea id="topic" placeholder="Example: A little boy discovers a magical forest"></textarea>
 
-<label>Story Category</label>
-<select id="category">
-<option>Adventure</option>
-<option>Fantasy</option>
-<option>Comedy</option>
-<option>Mystery</option>
-<option>Friendship</option>
-<option>Educational</option>
-<option>Inspirational</option>
-<option>Fairy Tale</option>
-</select>
+  <label for="language">Story Language</label>
+  <select id="language">
+    <option>English</option>
+    <option>Sinhala</option>
+    <option>Mixed</option>
+  </select>
 
-<label>Animation Style</label>
-<select id="style">
-<option>3D Cartoon</option>
-<option>Anime</option>
-<option>Watercolor</option>
-<option>Fantasy</option>
-<option>2D Cartoon</option>
-</select>
+  <label for="category">Story Category</label>
+  <select id="category">
+    <option>Adventure</option>
+    <option>Fantasy</option>
+    <option>Comedy</option>
+    <option>Friendship</option>
+    <option>Mystery</option>
+    <option>Educational</option>
+    <option>Animal Story</option>
+  </select>
 
-<label>Video Duration</label>
-<select id="duration">
-<option value="30">30 Seconds</option>
-<option value="60">1 Minute</option>
-<option value="120">2 Minutes</option>
-<option value="180">3 Minutes</option>
-</select>
+  <label for="style">Animation Style</label>
+  <select id="style">
+    <option>3D Cartoon</option>
+    <option>Anime</option>
+    <option>Pixar-like 3D Animation</option>
+    <option>Watercolor</option>
+    <option>2D Cartoon</option>
+  </select>
 
-<label>Main Character Description</label>
-<textarea id="character"
-placeholder="Describe your main character..."></textarea>
+  <label for="duration">Video Duration (seconds)</label>
+  <select id="duration">
+    <option value="30">30 seconds</option>
+    <option value="60" selected>60 seconds</option>
+    <option value="90">90 seconds</option>
+    <option value="120">120 seconds</option>
+  </select>
 
-<button id="generateBtn" onclick="generateStory()">
-🚀 Generate AI Story
-</button>
+  <label for="character">Main Character (optional)</label>
+  <input id="character" placeholder="Example: A curious young boy">
 
-<p id="status" class="small"></p>
-</div>
+  <button id="generateBtn" onclick="generateStory()">
+    ✨ Generate AI Story
+  </button>
 
-<div class="panel">
-<h2>📖 Generated Story</h2>
-<div id="story" class="output">
-Your AI story will appear here...
-</div>
+  <div id="status" role="status"></div>
+</section>
 
-<h2>🎭 Characters</h2>
-<div id="characters" class="output">
-Characters will appear here...
-</div>
+<section id="result" class="result">
 
-<h2>🎬 Scene Breakdown</h2>
-<div id="scenes" class="output">
-Scenes will appear here...
-</div>
+  <div class="output-card">
+    <h2>📖 Generated Story</h2>
+    <h3 id="storyTitle"></h3>
+    <p id="storyText"></p>
+  </div>
 
-<h2>💡 Moral / Lesson</h2>
-<div id="moral" class="output">
-The lesson will appear here...
-</div>
-</div>
+  <div class="output-card">
+    <h2>👥 Characters</h2>
+    <div id="characters"></div>
+  </div>
 
-<p class="small">Version 4.0 | AI Story Generator</p>
+  <div class="output-card">
+    <h2>🎞️ Scene Breakdown</h2>
+    <div id="scenes"></div>
+  </div>
 
-</div>
+  <div class="output-card">
+    <h2>🌟 Story Moral</h2>
+    <p id="moral"></p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  Story AI Studio · Powered by AI
+</footer>
 
 <script>
 const API_URL =
-"https://story-ai-backend.izy5192006.workers.dev/";
+  "https://story-ai-backend.izy5192006.workers.dev/";
+
+function addText(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text || "Not provided";
+
+  if (className) element.className = className;
+
+  parent.appendChild(element);
+  return element;
+}
+
+function addField(parent, label, value) {
+  const p = document.createElement("p");
+  const strong = document.createElement("strong");
+
+  strong.textContent = label + ": ";
+  p.appendChild(strong);
+  p.appendChild(document.createTextNode(value || "Not provided"));
+
+  parent.appendChild(p);
+}
 
 async function generateStory() {
-
   const topic = document.getElementById("topic").value.trim();
-  const language = document.getElementById("language").value;
-  const category = document.getElementById("category").value;
-  const style = document.getElementById("style").value;
-  const duration = document.getElementById("duration").value;
-  const character = document.getElementById("character").value.trim();
-
-  const button = document.getElementById("generateBtn");
-  const status = document.getElementById("status");
 
   if (!topic) {
-    alert("Please enter a story topic!");
+    alert("Please enter a story topic first.");
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "⏳ Creating your AI story...";
-  status.textContent = "Connecting to AI... Please wait.";
+  const button = document.getElementById("generateBtn");
+  const status = document.getElementById("status");
+  const resultBox = document.getElementById("result");
 
-  document.getElementById("story").textContent = "Generating...";
-  document.getElementById("characters").textContent = "Generating...";
-  document.getElementById("scenes").textContent = "Generating...";
-  document.getElementById("moral").textContent = "Generating...";
+  button.disabled = true;
+  button.textContent = "Generating...";
+  status.textContent = "✨ AI is creating your story. Please wait...";
+  resultBox.style.display = "none";
+
+  const requestData = {
+    topic: topic,
+    language: document.getElementById("language").value,
+    category: document.getElementById("category").value,
+    style: document.getElementById("style").value,
+    duration: document.getElementById("duration").value,
+    character: document.getElementById("character").value
+  };
 
   try {
-
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        topic: topic,
-        language: language,
-        category: category,
-        style: style,
-        duration: duration,
-        character: character
-      })
+      body: JSON.stringify(requestData)
     });
+
+    if (!response.ok) {
+      throw new Error("Server error: " + response.status);
+    }
 
     const data = await response.json();
 
-    if (!response.ok || !data.success) {
-      throw new Error(data.error || "AI request failed.");
+    if (data.success === false) {
+      throw new Error(data.error || "AI generation failed.");
     }
-
-    let result = data.result;
 
     let content =
-      result?.choices?.[0]?.message?.content ||
-      result?.response ||
-      result?.output ||
+      data?.result?.choices?.[0]?.message?.content ||
+      data?.choices?.[0]?.message?.content ||
+      data?.result?.response ||
+      data?.response ||
+      data?.output ||
       "";
 
-    if (typeof content !== "string" || !content.trim()) {
-      throw new Error("AI returned an unexpected response format.");
+    if (typeof content !== "string") {
+      content = JSON.stringify(content);
     }
 
-    content = content.replace(/```json/gi, "")
-                     .replace(/```/g, "")
-                     .trim();
+    content = content
+      .replace(/```json/gi, "")
+      .replace(/```/g, "")
+      .trim();
 
     const first = content.indexOf("{");
     const last = content.lastIndexOf("}");
 
     if (first === -1 || last === -1) {
-      throw new Error("AI did not return valid story data.");
+      throw new Error("AI returned an unexpected response.");
     }
 
-    const storyData = JSON.parse(content.slice(first, last + 1));
+    const storyData = JSON.parse(
+      content.slice(first, last + 1)
+    );
 
-    document.getElementById("story").textContent =
-      (storyData.title || "Your Story") + "\n\n" +
-      (storyData.story || "No story returned.");
+    displayStory(storyData);
 
-    document.getElementById("characters").textContent =
-      Array.isArray(storyData.characters)
-        ? storyData.characters.join("\n\n")
-        : storyData.characters || "No characters returned.";
-
-    document.getElementById("scenes").textContent =
-      Array.isArray(storyData.scenes)
-        ? storyData.scenes.map(scene =>
-            "Scene " + scene.scene + "\n" +
-            scene.description + "\n" +
-            "Image idea: " + (scene.image_prompt || "")
-          ).join("\n\n")
-        : "No scenes returned.";
-
-    document.getElementById("moral").textContent =
-      storyData.moral || "No moral returned.";
-
-    status.textContent = "✅ AI story generated successfully!";
+    status.textContent = "✅ Your story was generated successfully!";
+    resultBox.style.display = "block";
 
   } catch (error) {
-
     console.error(error);
-
-    document.getElementById("story").textContent =
-      "Sorry! Story generation failed.\n\n" + error.message;
-
-    document.getElementById("characters").textContent = "-";
-    document.getElementById("scenes").textContent = "-";
-    document.getElementById("moral").textContent = "-";
-
-    status.textContent = "Please try again.";
+    status.textContent =
+      "❌ " + error.message +
+      " Please try again.";
 
   } finally {
-
     button.disabled = false;
-    button.textContent = "🚀 Generate AI Story";
+    button.textContent = "✨ Generate AI Story";
+  }
+}
 
+function displayStory(data) {
+  document.getElementById("storyTitle").textContent =
+    data.title || "Untitled Story";
+
+  document.getElementById("storyText").textContent =
+    data.story || "No story text returned.";
+
+  document.getElementById("moral").textContent =
+    data.moral || "No moral provided.";
+
+  const charactersBox =
+    document.getElementById("characters");
+
+  charactersBox.replaceChildren();
+
+  if (Array.isArray(data.characters)) {
+    data.characters.forEach(character => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      addText(
+        card,
+        "h3",
+        character.name || "Unnamed Character"
+      );
+
+      addText(
+        card,
+        "span",
+        character.role || "Character",
+        "tag"
+      );
+
+      addField(card, "Personality", character.personality);
+      addField(card, "Appearance", character.appearance);
+
+      charactersBox.appendChild(card);
+    });
+  }
+
+  const scenesBox = document.getElementById("scenes");
+  scenesBox.replaceChildren();
+
+  if (Array.isArray(data.scenes)) {
+    data.scenes.forEach((scene, index) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const number = scene.scene_number || index + 1;
+
+      addText(
+        card,
+        "h3",
+        "Scene " + number + " - " +
+        (scene.scene_title || "Untitled Scene")
+      );
+
+      if (scene.mood) {
+        addText(card, "span", scene.mood, "tag");
+      }
+
+      addField(card, "Description", scene.description);
+      addField(card, "Action", scene.action);
+      addField(card, "Dialogue", scene.dialogue);
+      addField(card, "Image Prompt", scene.image_prompt);
+
+      scenesBox.appendChild(card);
+    });
+  }
+
+  if (!Array.isArray(data.scenes) || data.scenes.length === 0) {
+    addText(scenesBox, "p", "No scenes were returned.");
   }
 }
 </script>
