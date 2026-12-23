@@ -5,54 +5,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Story to Video AI</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:20px;
- font-family:Arial,sans-serif;
- background:#101322;color:#f5f5f5;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #101322;
+  color: #f5f5f5;
 }
-.container{max-width:850px;margin:auto}
-h1{text-align:center;color:#9b8cff}
-.subtitle{text-align:center;color:#aaa}
-.panel{
- background:#1c2135;padding:22px;
- border-radius:15px;margin:20px 0;
+
+.container {
+  max-width: 850px;
+  margin: auto;
 }
-label{display:block;margin:15px 0 7px;font-weight:bold}
-input,select,textarea{
- width:100%;padding:12px;border:1px solid #444;
- border-radius:8px;background:#101629;color:white;
- font-size:15px;
+
+h1 {
+  text-align: center;
+  color: #9b8cff;
 }
-textarea{min-height:85px;resize:vertical}
-button{
- width:100%;padding:14px;margin-top:20px;
- background:#7865ed;color:white;border:0;
- border-radius:9px;font-size:16px;font-weight:bold;
- cursor:pointer;
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
 }
-button:hover{background:#604bd0}
-.output{
- white-space:pre-wrap;line-height:1.7;
- background:#11182a;padding:18px;
- border-radius:10px;margin-top:12px;
+
+.panel {
+  background: #1c2135;
+  padding: 22px;
+  border-radius: 15px;
+  margin: 20px 0;
 }
-h2{color:#a99cff}
-.small{color:#aaa;font-size:13px;text-align:center}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background: #101629;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #7865ed;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.output {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  background: #11182a;
+  padding: 18px;
+  border-radius: 10px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+h2 { color: #a99cff; }
+
+.small {
+  color: #aaa;
+  font-size: 13px;
+  text-align: center;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
 <h1>🎬 Story to Video AI</h1>
-<p class="subtitle">Turn your imagination into animated stories</p>
+<p class="subtitle">
+Turn your imagination into animated stories
+</p>
 
 <div class="panel">
 <h2>✨ Create Your Story</h2>
 
 <label>Story Topic</label>
-<input id="topic" placeholder="Example: A boy who discovers a magical forest">
+<input id="topic"
+placeholder="Example: A boy who discovers a magical forest">
 
 <label>Language</label>
 <select id="language">
@@ -91,134 +150,164 @@ h2{color:#a99cff}
 </select>
 
 <label>Main Character Description</label>
-<textarea id="character" placeholder="Example: A brave 12-year-old boy with a blue backpack"></textarea>
+<textarea id="character"
+placeholder="Describe your main character..."></textarea>
 
-<button onclick="generateStory()">🚀 Generate Story</button>
+<button id="generateBtn" onclick="generateStory()">
+🚀 Generate AI Story
+</button>
+
+<p id="status" class="small"></p>
 </div>
 
 <div class="panel">
 <h2>📖 Generated Story</h2>
-<div id="story" class="output">Your story will appear here...</div>
-
-<h2>🎭 Characters</h2>
-<div id="characters" class="output">Characters will appear here...</div>
-
-<h2>🎬 Scene Breakdown</h2>
-<div id="scenes" class="output">Scenes will appear here...</div>
-
-<h2>💡 Moral / Lesson</h2>
-<div id="moral" class="output">The lesson will appear here...</div>
+<div id="story" class="output">
+Your AI story will appear here...
 </div>
 
-<p class="small">Version 3.0 | Story Generator Prototype</p>
+<h2>🎭 Characters</h2>
+<div id="characters" class="output">
+Characters will appear here...
+</div>
+
+<h2>🎬 Scene Breakdown</h2>
+<div id="scenes" class="output">
+Scenes will appear here...
+</div>
+
+<h2>💡 Moral / Lesson</h2>
+<div id="moral" class="output">
+The lesson will appear here...
+</div>
+</div>
+
+<p class="small">Version 4.0 | AI Story Generator</p>
+
 </div>
 
 <script>
-function clean(value){
- return value.trim();
-}
+const API_URL =
+"https://story-ai-backend.izy5192006.workers.dev/";
 
-function generateStory(){
- const topic=clean(document.getElementById("topic").value);
- const character=clean(document.getElementById("character").value);
- const language=document.getElementById("language").value;
- const category=document.getElementById("category").value;
- const style=document.getElementById("style").value;
- const duration=Number(document.getElementById("duration").value);
+async function generateStory() {
 
- if(!topic){
-  alert("Please enter a story topic!");
-  return;
- }
+  const topic = document.getElementById("topic").value.trim();
+  const language = document.getElementById("language").value;
+  const category = document.getElementById("category").value;
+  const style = document.getElementById("style").value;
+  const duration = document.getElementById("duration").value;
+  const character = document.getElementById("character").value.trim();
 
- let story,characters,scenes,moral;
+  const button = document.getElementById("generateBtn");
+  const status = document.getElementById("status");
 
- const hero=character || "a curious young explorer";
- const sceneCount=duration<=30?3:duration<=60?4:duration<=120?5:6;
+  if (!topic) {
+    alert("Please enter a story topic!");
+    return;
+  }
 
- if(language==="Sinhala"){
- story=`මාතෘකාව: ${topic}
+  button.disabled = true;
+  button.textContent = "⏳ Creating your AI story...";
+  status.textContent = "Connecting to AI... Please wait.";
 
-එක් සුන්දර දවසක ${hero} අලුත් අත්දැකීමක් සොයා ගමනක් ආරම්භ කළේය.
+  document.getElementById("story").textContent = "Generating...";
+  document.getElementById("characters").textContent = "Generating...";
+  document.getElementById("scenes").textContent = "Generating...";
+  document.getElementById("moral").textContent = "Generating...";
 
-${topic} ඔහුගේ ජීවිතයේ අමතක නොවන අත්දැකීමක් බවට පත්විය.
+  try {
 
-ගමන අතරතුර ඔහුට විවිධ අභියෝග හමුවිය. නමුත් ධෛර්යය, බුද්ධිය සහ මිතුරන්ගේ සහයෝගය නිසා ඔහුට ඒවා ජය ගැනීමට හැකි විය.
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        topic: topic,
+        language: language,
+        category: category,
+        style: style,
+        duration: duration,
+        character: character
+      })
+    });
 
-අවසානයේ ඔහු තම අරමුණ ඉටු කරගත් අතර, ජීවිතයට වටිනා පාඩමක්ද ඉගෙන ගත්තේය.
+    const data = await response.json();
 
-මෙම කතාවෙන් අපට පෙන්වා දෙන්නේ උත්සාහය සහ විශ්වාසය ඇති විට අභියෝග ජයගත හැකි බවයි.`;
- characters=`ප්‍රධාන චරිතය: ${hero}
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "AI request failed.");
+    }
 
-කතාවේ තේමාව: ${category}
+    let result = data.result;
 
-ප්‍රධාන අරමුණ: අලුත් අත්දැකීමක් සොයා යාම.`;
- scenes=``;
- moral="උත්සාහය, ධෛර්යය සහ සහයෝගය ජයග්‍රහණයට මඟ පෙන්වයි.";
+    let content =
+      result?.choices?.[0]?.message?.content ||
+      result?.response ||
+      result?.output ||
+      "";
 
- }else if(language==="Mixed"){
- story=`Story Title: ${topic}
+    if (typeof content !== "string" || !content.trim()) {
+      throw new Error("AI returned an unexpected response format.");
+    }
 
-එක් දවසක ${hero} අලුත් adventure එකක් ආරම්භ කළා.
+    content = content.replace(/```json/gi, "")
+                     .replace(/```/g, "")
+                     .trim();
 
-ඔහුගේ අරමුණ වුණේ ${topic} ගැන තවත් දැනගන්න එකයි. But he didn't know that this journey would change his life.
+    const first = content.indexOf("{");
+    const last = content.lastIndexOf("}");
 
-ගමන අතරතුර unexpected challenges කිහිපයකට මුහුණ දෙන්න ඔහුට සිදු වුණා. Sometimes he felt confused, but he never gave up.
+    if (first === -1 || last === -1) {
+      throw new Error("AI did not return valid story data.");
+    }
 
-මිතුරන්ගේ support එකත් තමන්ගේ courage එකත් භාවිතා කරලා ඔහු අවසානයේ තමන්ගේ goal එක achieve කළා.
+    const storyData = JSON.parse(content.slice(first, last + 1));
 
-මේ experience එකෙන් ඔහු ඉගෙන ගත්තේ success කියන්නේ තනිවම ලබාගන්න දෙයක් නොවන බවයි.`;
- characters=`Main Character: ${hero}
+    document.getElementById("story").textContent =
+      (storyData.title || "Your Story") + "\n\n" +
+      (storyData.story || "No story returned.");
 
-Category: ${category}
+    document.getElementById("characters").textContent =
+      Array.isArray(storyData.characters)
+        ? storyData.characters.join("\n\n")
+        : storyData.characters || "No characters returned.";
 
-Character Goal: ${topic} ගැන සොයා බැලීම.
+    document.getElementById("scenes").textContent =
+      Array.isArray(storyData.scenes)
+        ? storyData.scenes.map(scene =>
+            "Scene " + scene.scene + "\n" +
+            scene.description + "\n" +
+            "Image idea: " + (scene.image_prompt || "")
+          ).join("\n\n")
+        : "No scenes returned.";
 
-Personality: Curious, brave and determined.`;
- scenes="";
- moral="Never give up. උත්සාහය සහ teamwork එක සාර්ථකත්වයට වැදගත්.";
+    document.getElementById("moral").textContent =
+      storyData.moral || "No moral returned.";
 
- }else{
- story=`Story Title: ${topic}
+    status.textContent = "✅ AI story generated successfully!";
 
-One beautiful morning, ${hero} decided to begin an exciting journey.
+  } catch (error) {
 
-The journey was inspired by one big dream: ${topic}. At first, everything seemed easy and exciting.
+    console.error(error);
 
-However, unexpected challenges appeared along the way. The hero had to think carefully, make important decisions and learn from mistakes.
+    document.getElementById("story").textContent =
+      "Sorry! Story generation failed.\n\n" + error.message;
 
-With courage, patience and help from friends, the hero slowly moved closer to the goal.
+    document.getElementById("characters").textContent = "-";
+    document.getElementById("scenes").textContent = "-";
+    document.getElementById("moral").textContent = "-";
 
-Finally, the journey reached a happy ending. The hero discovered that the greatest achievement was not only reaching the destination, but also learning and growing along the way.`;
- characters=`Main Character: ${hero}
+    status.textContent = "Please try again.";
 
-Story Category: ${category}
+  } finally {
 
-Main Goal: Explore ${topic}.
+    button.disabled = false;
+    button.textContent = "🚀 Generate AI Story";
 
-Personality: Curious, brave and determined.`;
- moral="Believe in yourself, learn from challenges and value teamwork.";
- }
-
- const sceneTitles=["The Beginning","The Discovery","The Challenge","The Turning Point","The Climax","The Happy Ending"];
-
- for(let i=0;i<sceneCount;i++){
-  const sceneText=language==="Sinhala"
-   ? `දර්ශනය ${i+1}: ${sceneTitles[i]}\nප්‍රධාන චරිතය කතාවේ මීළඟ අදියරට පිවිසෙයි.`
-   : language==="Mixed"
-   ? `Scene ${i+1}: ${sceneTitles[i]}\nප්‍රධාන චරිතය next stage එකට ගමන් කරයි.`
-   : `Scene ${i+1}: ${sceneTitles[i]}\nThe main character moves into the next stage of the adventure.`;
-
-  scenes+=sceneText+"\n\n";
- }
-
- scenes+=`\nAnimation Style: ${style}\nEstimated Duration: ${duration} seconds`;
-
- document.getElementById("story").textContent=story;
- document.getElementById("characters").textContent=characters;
- document.getElementById("scenes").textContent=scenes;
- document.getElementById("moral").textContent=moral;
+  }
 }
 </script>
+
 </body>
 </html>
